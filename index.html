@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aloe &amp; Tide | Simple skincare</title>
+<meta name="description" content="Gentle, science-backed skincare. Find your routine in three steps.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💧</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --mist:#EAF1EE; --deep:#17332E; --aloe:#8FBFA6; --lilac:#C9B8F0; --white:#FBFDFC;
+  --head:'Bricolage Grotesque',Georgia,serif; --body:'Figtree',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);background:var(--mist);color:var(--deep);line-height:1.6;font-size:17px}
+h1,h2,h3{font-family:var(--head);line-height:1.08;letter-spacing:-.02em}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--deep);outline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+section{padding:88px 0}
+header{position:sticky;top:0;z-index:5;background:rgba(234,241,238,.92);backdrop-filter:blur(8px)}
+nav{display:flex;justify-content:space-between;align-items:center;height:64px}
+.logo{font-family:var(--head);font-weight:700;font-size:1.25rem;text-decoration:none}
+nav ul{display:flex;gap:28px;list-style:none;padding:0}
+nav a{text-decoration:none;font-weight:500}
+nav a:hover{text-decoration:underline}
+.btn{display:inline-block;background:var(--deep);color:var(--white);padding:14px 26px;border-radius:999px;font-weight:600;text-decoration:none;border:0;cursor:pointer;font:inherit;font-weight:600}
+.btn:hover{background:#0e211d}
+.btn.light{background:var(--white);color:var(--deep)}
+
+/* hero */
+.hero{padding:72px 0 96px}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+.hero h1{font-size:clamp(2.8rem,7vw,5.2rem);font-weight:700}
+.hero p{max-width:30em;margin:24px 0 32px;font-size:1.15rem}
+.drop{position:relative;aspect-ratio:1;max-width:420px;margin-left:auto;width:100%}
+.drop .shape{position:absolute;inset:8% 14% 4%;background:linear-gradient(160deg,var(--aloe),var(--lilac));border-radius:50% 50% 50% 50%/62% 62% 38% 38%;animation:float 7s ease-in-out infinite}
+.drop .shine{position:absolute;left:30%;top:38%;width:14%;height:26%;background:rgba(255,255,255,.55);border-radius:50%;transform:rotate(18deg)}
+@keyframes float{50%{transform:translateY(-14px)}}
+
+/* quiz */
+.quiz{background:var(--deep);color:var(--white);border-radius:32px;padding:56px}
+.quiz h2{font-size:clamp(2rem,4vw,3rem)}
+.quiz>p{margin:12px 0 28px;opacity:.85}
+.opts{display:flex;flex-wrap:wrap;gap:12px}
+.opts button{font:inherit;font-weight:500;background:transparent;color:var(--white);border:2px solid rgba(255,255,255,.4);padding:12px 22px;border-radius:999px;cursor:pointer}
+.opts button:hover{border-color:var(--white)}
+.opts button[aria-pressed="true"]{background:var(--lilac);color:var(--deep);border-color:var(--lilac)}
+.result{margin-top:32px;background:var(--white);color:var(--deep);border-radius:20px;padding:28px;display:none}
+.result.show{display:block}
+.result h3{font-size:1.5rem;margin-bottom:12px}
+.result ol{padding-left:1.2em}
+.result li{margin:6px 0}
+
+/* products */
+.head{max-width:34em;margin-bottom:40px}
+.head h2{font-size:clamp(2rem,4vw,3rem)}
+.head p{margin-top:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.card{background:var(--white);border-radius:24px;padding:24px;display:flex;flex-direction:column}
+.card:nth-child(2){border-radius:24px 24px 90px 24px}
+.card:nth-child(3){border-radius:90px 24px 24px 24px}
+.card h3{font-size:1.25rem;margin:18px 0 4px}
+.card p{font-size:.95rem;flex:1}
+.price{font-weight:600;margin-top:14px}
+.bottle{height:150px;display:flex;align-items:flex-end;justify-content:center}
+.bottle i{display:block;position:relative;width:64px;height:110px;border-radius:14px 14px 18px 18px;background:var(--c)}
+.bottle i::before{content:"";position:absolute;left:50%;top:-26px;width:26px;height:28px;transform:translateX(-50%);background:var(--deep);border-radius:6px 6px 0 0}
+.bottle.tube i{width:46px;height:128px;border-radius:8px 8px 22px 22px}
+.bottle.jar i{width:96px;height:60px;border-radius:12px}
+.bottle.jar i::before{width:100%;height:20px;top:-16px;border-radius:10px}
+
+/* ingredients */
+.ing{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+.ing dl{display:grid;gap:20px}
+.ing dt{font-family:var(--head);font-weight:700;font-size:1.2rem}
+.ing dd{margin:2px 0 0}
+.ing dl>div{border-left:4px solid var(--aloe);padding-left:18px}
+
+/* signup */
+.signup{background:var(--lilac);border-radius:32px;padding:56px;text-align:center}
+.signup h2{font-size:clamp(1.8rem,4vw,2.6rem)}
+.signup p{margin:10px 0 24px}
+.signup .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.signup input{font:inherit;padding:14px 20px;border-radius:999px;border:2px solid transparent;min-width:260px}
+.msg{margin-top:14px;font-weight:600;min-height:1.6em}
+footer{padding:40px 0;font-size:.9rem}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+
+@media(max-width:760px){
+  nav ul{display:none}
+  .hero .wrap,.ing{grid-template-columns:1fr}
+  .drop{max-width:260px;margin:0 auto}
+  .quiz,.signup{padding:32px 22px;border-radius:24px}
+  section{padding:56px 0}
+}
+@media(prefers-reduced-motion:reduce){.drop .shape{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <nav aria-label="Main">
+      <a class="logo" href="#top">Aloe &amp; Tide</a>
+      <ul>
+        <li><a href="#routine">Find your routine</a></li>
+        <li><a href="#shop">Shop</a></li>
+        <li><a href="#ingredients">Ingredients</a></li>
+      </ul>
+      <a class="btn" href="#routine">Take the quiz</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <h1>Skin that feels calm, not coated.</h1>
+        <p>Four gentle products, each with a short ingredient list. No fragrance, no filler. Just what your skin uses.</p>
+        <a class="btn" href="#routine">Find your routine</a>
+      </div>
+      <div class="drop" aria-hidden="true"><div class="shape"></div><div class="shine"></div></div>
+    </div>
+  </section>
+
+  <section id="routine" style="padding-top:0">
+    <div class="wrap">
+      <div class="quiz">
+        <h2>What's your skin like?</h2>
+        <p>Pick the one that fits best. We'll show you a simple morning and night routine.</p>
+        <div class="opts" role="group" aria-label="Skin type">
+          <button type="button" data-t="dry" aria-pressed="false">Tight and dry</button>
+          <button type="button" data-t="oily" aria-pressed="false">Shiny and oily</button>
+          <button type="button" data-t="combo" aria-pressed="false">Oily T-zone, dry cheeks</button>
+          <button type="button" data-t="sensitive" aria-pressed="false">Easily irritated</button>
+        </div>
+        <div class="result" id="result" aria-live="polite">
+          <h3 id="rTitle"></h3>
+          <ol id="rList"></ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="shop" style="padding-top:24px">
+    <div class="wrap">
+      <div class="head">
+        <h2>The whole range</h2>
+        <p>Everything is dermatologist-tested and suitable for sensitive skin.</p>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <div class="bottle tube"><i style="--c:#8FBFA6"></i></div>
+          <h3>Soft Gel Cleanser</h3>
+          <p>Removes sunscreen and dirt without stripping. Rinses clean.</p>
+          <div class="price">$14</div>
+        </article>
+        <article class="card">
+          <div class="bottle"><i style="--c:#C9B8F0"></i></div>
+          <h3>Hyaluronic Water Serum</h3>
+          <p>A light serum that holds moisture in for up to 24 hours.</p>
+          <div class="price">$22</div>
+        </article>
+        <article class="card">
+          <div class="bottle jar"><i style="--c:#DCE9E2"></i></div>
+          <h3>Barrier Cream</h3>
+          <p>Ceramides and squalane to calm redness and seal in hydration.</p>
+          <div class="price">$24</div>
+        </article>
+        <article class="card">
+          <div class="bottle tube"><i style="--c:#F4E7B8"></i></div>
+          <h3>Daily Sunscreen SPF 50</h3>
+          <p>Sheer finish, no white cast. Works under makeup.</p>
+          <div class="price">$18</div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="ingredients" style="padding-top:24px">
+    <div class="wrap ing">
+      <div class="head" style="margin:0">
+        <h2>Fewer ingredients, clearly explained</h2>
+        <p>Every formula has under 15 ingredients. Here are the ones doing the most work.</p>
+      </div>
+      <dl>
+        <div><dt>Aloe vera</dt><dd>Soothes redness and adds light moisture.</dd></div>
+        <div><dt>Hyaluronic acid</dt><dd>Draws water into the skin so it looks plumper.</dd></div>
+        <div><dt>Ceramides</dt><dd>Rebuild the skin barrier that keeps irritants out.</dd></div>
+        <div><dt>Niacinamide</dt><dd>Helps even tone and keep pores looking clear.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section style="padding-top:24px">
+    <div class="wrap">
+      <div class="signup">
+        <h2>Get 10% off your first order</h2>
+        <p>Join the list for new launches and skincare tips. Unsubscribe any time.</p>
+        <form class="row" id="form" novalidate>
+          <label for="email" style="position:absolute;left:-9999px">Email address</label>
+          <input id="email" type="email" placeholder="you@example.com" required>
+          <button class="btn" type="submit">Join the list</button>
+        </form>
+        <div class="msg" id="msg" role="status"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Aloe &amp; Tide. A student project.</span>
+    <span>Not medical advice. Patch test new products.</span>
+  </div>
+</footer>
+
+<script>
+const routines={
+  dry:{t:"Your routine for dry skin",s:["Soft Gel Cleanser (morning: rinse with water only)","Hyaluronic Water Serum on damp skin","Barrier Cream, a generous layer","Daily Sunscreen SPF 50 (morning only)"]},
+  oily:{t:"Your routine for oily skin",s:["Soft Gel Cleanser, morning and night","Hyaluronic Water Serum, a few drops","Barrier Cream, a thin layer at night only","Daily Sunscreen SPF 50 (morning only)"]},
+  combo:{t:"Your routine for combination skin",s:["Soft Gel Cleanser, morning and night","Hyaluronic Water Serum all over","Barrier Cream on cheeks only","Daily Sunscreen SPF 50 (morning only)"]},
+  sensitive:{t:"Your routine for sensitive skin",s:["Soft Gel Cleanser, once at night","Barrier Cream to calm and protect","Daily Sunscreen SPF 50 (morning only)","Add the serum after two weeks, if your skin is happy"]}
+};
+const btns=document.querySelectorAll('.opts button'),box=document.getElementById('result');
+btns.forEach(b=>b.addEventListener('click',()=>{
+  btns.forEach(x=>x.setAttribute('aria-pressed',x===b));
+  const r=routines[b.dataset.t];
+  document.getElementById('rTitle').textContent=r.t;
+  document.getElementById('rList').innerHTML=r.s.map(i=>'<li>'+i+'</li>').join('');
+  box.classList.add('show');
+}));
+document.getElementById('form').addEventListener('submit',e=>{
+  e.preventDefault();
+  const v=document.getElementById('email').value.trim(),m=document.getElementById('msg');
+  m.textContent=/^\S+@\S+\.\S+$/.test(v)?'Thanks! Check your inbox for your code.':'Enter a valid email address, like you@example.com.';
+});
+</script>
+</body>
+</html>

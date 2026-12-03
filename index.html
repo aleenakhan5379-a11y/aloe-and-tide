@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Aloe &amp; Tide | Simple skincare</title>
 <meta name="description" content="Gentle, science-backed skincare. Find your routine in three steps.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💧</text></svg>">
+<script nonce="57eT6JdVWXKioquu" type="text/javascript" src="//self.adblockultimate.net/manager.js?tm=1796284288&amp;lg=true" guid="{916DE5E7-BBBD-4832-8CAD-BCA5FEFDA27E}" inwhitelist="false" status="true" autohide="true"></script><link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💧</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
@@ -99,6 +99,8 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
   section{padding:56px 0}
 }
 @media(prefers-reduced-motion:reduce){.drop .shape{animation:none}html{scroll-behavior:auto}}
+
+.card{cursor:pointer;transition:transform .2s,box-shadow .2s}.card:hover{transform:translateY(-4px);box-shadow:0 8px 24px #17332e18}.card .btn{margin-top:14px;text-align:center;padding:10px 16px;font-size:.9rem}dialog{border:0;border-radius:24px;padding:28px;max-width:480px;width:calc(100% - 32px);max-height:85vh;overflow:auto;margin:auto;background:var(--white);color:var(--deep)}dialog::backdrop{background:#17332e99}dialog h2{margin:12px 0}dialog p{margin:12px 0}.close{float:right;border:0;background:transparent;font-size:28px;cursor:pointer;color:var(--deep)}.cart-toggle{position:fixed;bottom:18px;right:18px;z-index:6;box-shadow:0 4px 16px #17332e44}.cart-line{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--aloe)}.cart-line button{border:1px solid var(--aloe);background:white;border-radius:8px;padding:5px 10px;cursor:pointer}.cart-total{font-weight:700;margin:16px 0}.detail-label{font-weight:700}section[id]{scroll-margin-top:75px}@media(max-width:480px){.signup input{min-width:0;width:100%}.cart-toggle{padding:10px 16px}.grid{grid-template-columns:1fr}nav .btn{padding:10px 14px;font-size:.85rem}}
 </style>
 </head>
 <body>
@@ -151,7 +153,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
     <div class="wrap">
       <div class="head">
         <h2>The whole range</h2>
-        <p>Everything is dermatologist-tested and suitable for sensitive skin.</p>
+        <p>Explore our four concept products and find your everyday routine.</p>
       </div>
       <div class="grid">
         <article class="card">
@@ -159,24 +161,28 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
           <h3>Soft Gel Cleanser</h3>
           <p>Removes sunscreen and dirt without stripping. Rinses clean.</p>
           <div class="price">$14</div>
+          <button class="btn product-view" type="button" data-product="0">View product</button>
         </article>
         <article class="card">
           <div class="bottle"><i style="--c:#C9B8F0"></i></div>
           <h3>Hyaluronic Water Serum</h3>
-          <p>A light serum that holds moisture in for up to 24 hours.</p>
+          <p>A light serum designed to support skin hydration.</p>
           <div class="price">$22</div>
+          <button class="btn product-view" type="button" data-product="1">View product</button>
         </article>
         <article class="card">
           <div class="bottle jar"><i style="--c:#DCE9E2"></i></div>
           <h3>Barrier Cream</h3>
           <p>Ceramides and squalane to calm redness and seal in hydration.</p>
           <div class="price">$24</div>
+          <button class="btn product-view" type="button" data-product="2">View product</button>
         </article>
         <article class="card">
           <div class="bottle tube"><i style="--c:#F4E7B8"></i></div>
           <h3>Daily Sunscreen SPF 50</h3>
-          <p>Sheer finish, no white cast. Works under makeup.</p>
+          <p>A daily sunscreen concept with a lightweight finish.</p>
           <div class="price">$18</div>
+          <button class="btn product-view" type="button" data-product="3">View product</button>
         </article>
       </div>
     </div>
@@ -186,7 +192,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
     <div class="wrap ing">
       <div class="head" style="margin:0">
         <h2>Fewer ingredients, clearly explained</h2>
-        <p>Every formula has under 15 ingredients. Here are the ones doing the most work.</p>
+        <p>Meet the key ingredients featured in our concept skincare range.</p>
       </div>
       <dl>
         <div><dt>Aloe vera</dt><dd>Soothes redness and adds light moisture.</dd></div>
@@ -201,7 +207,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
     <div class="wrap">
       <div class="signup">
         <h2>Get 10% off your first order</h2>
-        <p>Join the list for new launches and skincare tips. Unsubscribe any time.</p>
+        <p>Try our demo newsletter signup. No email is sent or stored.</p>
         <form class="row" id="form" novalidate>
           <label for="email" style="position:absolute;left:-9999px">Email address</label>
           <input id="email" type="email" placeholder="you@example.com" required>
@@ -220,6 +226,9 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
   </div>
 </footer>
 
+<button type="button" class="btn cart-toggle" id="cartToggle">Cart (0)</button>
+<dialog id="productDialog" aria-labelledby="productTitle"><button class="close" type="button" aria-label="Close product details">×</button><div id="productArt"></div><h2 id="productTitle"></h2><p id="productDescription"></p><p><span class="detail-label">Key ingredients:</span> <span id="productIngredients"></span></p><p><span class="detail-label">How to use:</span> <span id="productUse"></span></p><p id="productPrice" class="price"></p><button class="btn" type="button" id="addCart">Add to cart</button><p id="productNotice" role="status"></p></dialog>
+<dialog id="cartDialog" aria-labelledby="cartTitle"><button class="close" type="button" aria-label="Close cart">×</button><h2 id="cartTitle">Your cart</h2><div id="cartItems"></div><p class="cart-total" id="cartTotal"></p><button class="btn" type="button" id="checkout">Demo checkout</button><p id="checkoutNotice" role="status"></p><p><small>Student project only. No real orders or payments.</small></p></dialog>
 <script>
 const routines={
   dry:{t:"Your routine for dry skin",s:["Soft Gel Cleanser (morning: rinse with water only)","Hyaluronic Water Serum on damp skin","Barrier Cream, a generous layer","Daily Sunscreen SPF 50 (morning only)"]},
@@ -238,8 +247,24 @@ btns.forEach(b=>b.addEventListener('click',()=>{
 document.getElementById('form').addEventListener('submit',e=>{
   e.preventDefault();
   const v=document.getElementById('email').value.trim(),m=document.getElementById('msg');
-  m.textContent=/^\S+@\S+\.\S+$/.test(v)?'Thanks! Check your inbox for your code.':'Enter a valid email address, like you@example.com.';
+  m.textContent=/^\S+@\S+\.\S+$/.test(v)?'Thanks! Demo signup successful. No email has been sent.':'Enter a valid email address, like you@example.com.';
 });
+
+const products=[
+ {name:'Soft Gel Cleanser',price:14,description:'A gentle daily cleanser concept for removing dirt and sunscreen.',ingredients:'Aloe vera',use:'Massage onto damp skin, then rinse.'},
+ {name:'Hyaluronic Water Serum',price:22,description:'A lightweight hydrating serum concept.',ingredients:'Hyaluronic acid',use:'Apply a few drops to damp skin before moisturizer.'},
+ {name:'Barrier Cream',price:24,description:'A moisturizing cream concept designed to support the skin barrier.',ingredients:'Ceramides and squalane',use:'Apply after cleansing or serum, morning or evening.'},
+ {name:'Daily Sunscreen SPF 50',price:18,description:'A daily sun protection concept. SPF performance has not been tested for this student project.',ingredients:'UV filters (concept formula)',use:'For real skincare, use a tested broad-spectrum sunscreen as directed on its label.'}
+];
+const $=id=>document.getElementById(id), pd=$('productDialog'), cd=$('cartDialog');
+let selected=0, cart={};
+function openProduct(i){selected=i;const p=products[i];$('productTitle').textContent=p.name;$('productDescription').textContent=p.description;$('productIngredients').textContent=p.ingredients;$('productUse').textContent=p.use;$('productPrice').textContent='$'+p.price;$('productNotice').textContent='';$('productArt').replaceChildren(document.querySelectorAll('#shop .bottle')[i].cloneNode(true));pd.showModal();}
+document.querySelectorAll('.product-view').forEach((b,i)=>{b.addEventListener('click',e=>{e.stopPropagation();openProduct(i)});b.closest('.card').addEventListener('click',()=>openProduct(i));});
+function renderCart(){let count=0,total=0;$('cartItems').replaceChildren();products.forEach((p,i)=>{const q=cart[i]||0;if(!q)return;count+=q;total+=p.price*q;const row=document.createElement('div');row.className='cart-line';const label=document.createElement('span');label.textContent=p.name+' × '+q+' — $'+(p.price*q);const remove=document.createElement('button');remove.type='button';remove.textContent='−';remove.setAttribute('aria-label','Remove one '+p.name);remove.addEventListener('click',()=>{cart[i]--;renderCart();$('checkoutNotice').textContent=''});row.append(label,remove);$('cartItems').append(row)});if(!count)$('cartItems').textContent='Your cart is empty.';$('cartToggle').textContent='Cart ('+count+')';$('cartTotal').textContent='Total: $'+total;$('checkout').disabled=!count;}
+$('addCart').addEventListener('click',()=>{cart[selected]=(cart[selected]||0)+1;renderCart();$('productNotice').textContent='Added to your cart!';});
+$('cartToggle').addEventListener('click',()=>{renderCart();$('checkoutNotice').textContent='';cd.showModal()});
+$('checkout').addEventListener('click',()=>{cart={};renderCart();$('checkoutNotice').textContent='Demo order complete! No payment was taken.'});
+[pd,cd].forEach(d=>{d.querySelector('.close').addEventListener('click',()=>d.close());d.addEventListener('click',e=>{if(e.target===d){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()}})});renderCart();
 </script>
 </body>
 </html>
